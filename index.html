@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytical Geometry Test (61-140)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- KaTeX for LaTeX rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" xintegrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvMSzV1TfBERk" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" xintegrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" xintegrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .katex {
+            font-size: 1.1em;
+        }
+        .solution {
+            display: none; /* Hide solution by default */
+        }
+        .problem-card {
+            transition: box-shadow 0.3s ease-in-out;
+        }
+        .problem-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        /* Styles for validation */
+        .problem-card.correct {
+            border: 2px solid #10B981; /* Green-500 */
+            background-color: #F0FDF4;
+        }
+        .problem-card.incorrect {
+            border: 2px solid #EF4444; /* Red-500 */
+            background-color: #FEF2F2;
+        }
+        .options-container label {
+            display: block;
+            padding: 0.75rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .options-container label:hover {
+            background-color: #f9fafb;
+        }
+        .options-container input[type="radio"] {
+            margin-right: 0.75rem;
+        }
+        /* Style for the correct answer label after checking */
+        .correct-answer-label {
+            font-weight: 700;
+            color: #10B981; /* Green-500 */
+            border-color: #10B981 !important;
+            background-color: #F0FDF4 !important;
+        }
+        /* Style for the selected wrong answer label */
+        .incorrect-answer-label {
+             font-weight: 700;
+             color: #EF4444; /* Red-500 */
+             border-color: #EF4444 !important;
+             background-color: #FEF2F2 !important;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="container mx-auto px-6 py-4">
+            <h1 class="text-3xl font-bold text-gray-900">Аналитикалық геометрия: Тест (61-140)</h1>
+            <p class="mt-2 text-gray-600">Кеңістіктегі геометрия және теңсіздіктер</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-8">
+        <!-- Test form will be injected here -->
+        <form id="test-form" class="space-y-6"></form>
+
+        <!-- Controls and Results -->
+        <div class="container mx-auto px-6 py-8 text-center">
+            <button id="check-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors duration-300">
+                Тексеру
+            </button>
+            <div id="results-container" class="mt-6 p-6 bg-white rounded-lg shadow-md text-2xl" style="display: none;">
+                <!-- Results will be injected here -->
+            </div>
+            <button id="retry-btn" class="mt-4 bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-8 rounded-lg text-lg" style="display: none;">
+                Қайта тапсыру
+            </button>
+        </div>
+    </main>
+    
+    <footer class="text-center py-6 text-gray-500">
+        <p>Interactive test generated from your document.</p>
+    </footer>
+
+    <script>
+        const problems = [
+            {
+                id: 61,
+                question: 'Үшбұрыш қабырғалары: $A(-2;3)$, $B(2;0)$, $C(-2;-3)$. Үшбұрыштың ең үлкен қабырғасының ұзындығын табыңыз.',
+                options: ['6', '5', '$\\sqrt{41}$', '7'],
+                correctAnswer: '6',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$|AB| = \\sqrt{(2 - (-2))^2 + (0 - 3)^2} = \\sqrt{16 + 9} = 5$$</p>
+                    <p>$$|BC| = \\sqrt{(-2 - 2)^2 + (-3 - 0)^2} = \\sqrt{16 + 9} = 5$$</p>
+                    <p>$$|AC| = \\sqrt{(-2 - (-2))^2 + (-3 - 3)^2} = \\sqrt{0 + 36} = 6$$</p>
+                    <p>Қабырғалар 5, 5, 6. Ең үлкені 6.</p>
+                    <p class="font-bold">Жауабы: 6.</p>
+                `
+            },
+            {
+                id: 62,
+                question: 'Үшбұрыш қабырғалары: $A(-2;3)$, $B(2;0)$, $C(-2;-3)$. ВАС бұрышын табыңыз.',
+                options: ['$\\arccos(\\frac{3}{5})$', '$\\arccos(\\frac{4}{5})$', '$90^\\circ$', '$\\arccos(\\frac{5}{6})$'],
+                correctAnswer: '$\\arccos(\\frac{3}{5})$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$\\vec{AB} = (4, -3)$, $\\vec{AC} = (0, -6)$.</p>
+                    <p>$$|\\vec{AB}| = 5, |\\vec{AC}| = 6$$</p>
+                    <p>$$\\vec{AB} \\cdot \\vec{AC} = (4)(0) + (-3)(-6) = 18$$</p>
+                    <p>$$\\cos(\\angle BAC) = \\frac{18}{5 \\cdot 6} = \\frac{18}{30} = \\frac{3}{5}$$</p>
+                    <p class="font-bold">Жауабы: $\\arccos(\\frac{3}{5})$.</p>
+                `
+            },
+            {
+                id: 63,
+                question: 'АВС үшбұрышының ауырлық центрінің координаттарының қосындысын табыңыз.',
+                options: ['$-\\frac{2}{3}$', '0', '$\\frac{2}{3}$', '-1'],
+                correctAnswer: '$-\\frac{2}{3}$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$G_x = \\frac{-2 + 2 - 2}{3} = -\\frac{2}{3}$$</p>
+                    <p>$$G_y = \\frac{3 + 0 - 3}{3} = 0$$</p>
+                    <p>Қосынды: $-\\frac{2}{3} + 0 = -\\frac{2}{3}$</p>
+                    <p class="font-bold">Жауабы: $-\\frac{2}{3}$.</p>
+                `
+            },
+            {
+                id: 64,
+                question: 'BC қабырғасымен беттесетін түзудің теңдеуін құрастырыңыз.',
+                options: ['$3x - 4y - 6 = 0$', '$4x - 3y + 8 = 0$', '$3x + 4y - 6 = 0$', '$4x + 3y + 8 = 0$'],
+                correctAnswer: '$3x - 4y - 6 = 0$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>B(2,0) және C(-2,-3) нүктелері арқылы:</p>
+                    <p>$$ \\frac{y - 0}{x - 2} = \\frac{-3 - 0}{-2 - 2} = \\frac{3}{4} $$</p>
+                    <p>$$ 4y = 3(x - 2) \\implies 3x - 4y - 6 = 0 $$</p>
+                    <p class="font-bold">Жауабы: $3x - 4y - 6 = 0$.</p>
+                `
+            },
+            {
+                id: 65,
+                question: 'AC түзуіне параллель және В нүктесінен өтетін түзудің теңдеуін құрастырыңыз.',
+                options: ['$x=2$', '$y=0$', '$x=-2$', '$y=2$'],
+                correctAnswer: '$x=2$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>A(-2,3) және C(-2,-3) нүктелерінің абсциссалары бірдей, демек AC түзуі $x=-2$ вертикаль түзуі.</p>
+                    <p>Оған параллель және B(2,0) нүктесінен өтетін түзу де вертикаль болады.</p>
+                    <p class="font-bold">Жауабы: $x = 2$.</p>
+                `
+            },
+            {
+                id: 66,
+                question: 'С төбесінен АВ қабырғасына түсірілген биіктік (СН) теңдеуін көрсетіңіз.',
+                options: ['$4x - 3y - 1 = 0$', '$3x+4y+18=0$', '$4x+3y+17=0$', '$3x-4y-6=0$'],
+                correctAnswer: '$4x - 3y - 1 = 0$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>AB түзуінің бұрыштық коэффициенті $m_{AB} = \\frac{0 - 3}{2 - (-2)} = -\\frac{3}{4}$.</p>
+                    <p>Перпендикуляр CH биіктігінің бұрыштық коэффициенті $m_{CH} = \\frac{4}{3}$.</p>
+                    <p>C(-2,-3) нүктесі арқылы теңдеу: $y - (-3) = \\frac{4}{3}(x - (-2)) \\implies 3y+9=4x+8 \\implies 4x - 3y - 1 = 0$.</p>
+                    <p class="font-bold">Жауабы: $4x - 3y - 1 = 0$.</p>
+                `
+            },
+            {
+                id: 67,
+                question: 'ВС қабырғасының орта перпендикулярының теңдеуін көрсетіңіз.',
+                options: ['$8x + 6y + 9 = 0$', '$4x + 3y - 9 = 0$', '$3x - 4y - 6 = 0$', '$6x - 8y + 9 = 0$'],
+                correctAnswer: '$8x + 6y + 9 = 0$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>BC ортасы $Q(0, -3/2)$. BC бұрыштық коэффициенті $m_{BC} = 3/4$.</p>
+                    <p>Перпендикулярдың бұрыштық коэффициенті $m_{\\perp} = -4/3$.</p>
+                    <p>Теңдеу: $y - (-3/2) = -4/3(x-0) \\implies y + 3/2 = -4/3x \\implies 6y+9=-8x \\implies 8x + 6y + 9 = 0$.</p>
+                    <p class="font-bold">Жауабы: $8x + 6y + 9 = 0$.</p>
+                `
+            },
+            {
+                id: 68,
+                question: 'А төбесінен жүргізілген AQ медианасының теңдеуін көрсетіңіз.',
+                options: ['$9x + 4y + 6 = 0$', '$4x + 9y - 19 = 0$', '$9x - 4y + 30 = 0$', '$x+y-1=0$'],
+                correctAnswer: '$9x + 4y + 6 = 0$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>BC ортасы $Q(0, -3/2)$. A(-2,3) және Q нүктелері арқылы өтетін түзу:</p>
+                    <p>$$ \\frac{y - 3}{x - (-2)} = \\frac{-3/2 - 3}{0 - (-2)} = -\\frac{9}{4} $$</p>
+                    <p>$$ 4(y-3) = -9(x+2) \\implies 4y-12=-9x-18 \\implies 9x + 4y + 6 = 0 $$</p>
+                    <p class="font-bold">Жауабы: $9x + 4y + 6 = 0$.</p>
+                `
+            },
+            {
+                id: 69,
+                question: 'АВС бұрышының биссектрисасының (BF) теңдеуін көрсетіңіз.',
+                options: ['$y=0$', '$x=0$', '$y=x-2$', '$x+y=2$'],
+                correctAnswer: '$y=0$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Үшбұрыш теңбүйірлі ($|AB|=|BC|=5$), сондықтан B төбесінен шыққан биссектриса AC-ның ортасы F-тен өтеді.</p>
+                    <p>$F = ((-2-2)/2, (3-3)/2) = (-2, 0)$.</p>
+                    <p>B(2,0) және F(-2,0) нүктелерінен өтетін түзу $y=0$ (Ox осі).</p>
+                    <p class="font-bold">Жауабы: $y=0$.</p>
+                `
+            },
+            {
+                id: 70,
+                question: '$BF \\cap AQ$ нүктесін табыңыз.',
+                options: ['$(-\\frac{2}{3}; 0)$', '$(0; -\\frac{3}{2})$', '$(-1; 0)$', '$(0; 0)$'],
+                correctAnswer: '$(-\\frac{2}{3}; 0)$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>BF: $y=0$. AQ: $9x + 4y + 6 = 0$.</p>
+                    <p>$y=0$ мәнін AQ теңдеуіне қоямыз: $9x + 4(0) + 6 = 0 \\implies 9x = -6 \\implies x = -2/3$.</p>
+                    <p>Қиылысу нүктесі үшбұрыштың ауырлық центрімен сәйкес келеді.</p>
+                    <p class="font-bold">Жауабы: $(-\\frac{2}{3}; 0)$.</p>
+                `
+            },
+            {
+                id: 71,
+                question: 'AH биіктігінің ұзындығын табыңыз.',
+                options: ['4.8', '5', '6', '4.5'],
+                correctAnswer: '4.8',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>AH ұзындығы - A(-2,3) нүктесінен BC ($3x - 4y - 6 = 0$) түзуіне дейінгі қашықтық.</p>
+                    <p>$$ d = \\frac{|3(-2) - 4(3) - 6|}{\\sqrt{3^2 + (-4)^2}} = \\frac{|-6 - 12 - 6|}{\\sqrt{25}} = \\frac{24}{5} = 4.8 $$</p>
+                    <p class="font-bold">Жауабы: 4.8.</p>
+                `
+            },
+            {
+                id: 72,
+                question: 'AQ медианасының ұзындығын табыңыз.',
+                options: ['$\\frac{\\sqrt{97}}{2}$', '$\\frac{\\sqrt{85}}{2}$', '5', '4.5'],
+                correctAnswer: '$\\frac{\\sqrt{97}}{2}$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>A(-2,3) және Q(0, -3/2) нүктелерінің арақашықтығы:</p>
+                    <p>$$ |AQ| = \\sqrt{(0 - (-2))^2 + (-3/2 - 3)^2} = \\sqrt{4 + (-9/2)^2} = \\sqrt{4 + 81/4} = \\sqrt{97/4} = \\frac{\\sqrt{97}}{2} $$</p>
+                    <p class="font-bold">Жауабы: $\\frac{\\sqrt{97}}{2}$.</p>
+                `
+            },
+            {
+                id: 73,
+                question: 'Үшбұрыш ауданын табыңыз.',
+                options: ['12', '15', '12.5', '10'],
+                correctAnswer: '12',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$ S = \\frac{1}{2} \\cdot |BC| \\cdot |AH| = \\frac{1}{2} \\cdot 5 \\cdot 4.8 = 12 $$</p>
+                    <p class="font-bold">Жауабы: 12.</p>
+                `
+            },
+            {
+                id: 74,
+                question: 'Үшбұрыштың периметрін табыңыз.',
+                options: ['16', '15', '17', '18'],
+                correctAnswer: '16',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$P = |AB| + |BC| + |AC| = 5 + 5 + 6 = 16$$</p>
+                    <p class="font-bold">Жауабы: 16.</p>
+                `
+            },
+            {
+                id: 75,
+                question: '$A(1;-2)$, $B(5;-2)$, $C(7;-4)$, $D(x;y)$ нүктелерінен құралған параллелограмм. $D(x;y)$ төбесінің координаттарын табыңыз.',
+                options: ['$(3, -4)$', '$(3, -2)$', '$(-1, -4)$', '$(1, 0)$'],
+                correctAnswer: '$(3, -4)$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Диагональдардың ортасы бірдей: $x_A+x_C=x_B+x_D$ және $y_A+y_C=y_B+y_D$.</p>
+                    <p>$$1+7=5+x \\implies x=3$$</p>
+                    <p>$$-2+(-4)=-2+y \\implies y=-4$$</p>
+                    <p class="font-bold">Жауабы: $D(3, -4)$.</p>
+                `
+            },
+            {
+                id: 76,
+                question: 'АС диагональінің абсолют шамасын табыңыз.',
+                options: ['$2\\sqrt{10}$', '$\\sqrt{40}$', '6', '8'],
+                correctAnswer: '$2\\sqrt{10}$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$|AC| = \\sqrt{(7-1)^2 + (-4 - (-2))^2} = \\sqrt{6^2 + (-2)^2} = \\sqrt{36+4} = \\sqrt{40} = 2\\sqrt{10}$$</p>
+                    <p class="font-bold">Жауабы: $2\\sqrt{10}$.</p>
+                `
+            },
+            {
+                id: 77,
+                question: 'Параллелограммның ауданын табыңыз.',
+                options: ['8', '10', '12', '16'],
+                correctAnswer: '8',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$\\vec{AB}=(4,0), \\vec{AD}=(2,-2)$.</p>
+                    <p>$$ S = |x_1y_2 - x_2y_1| = |(4)(-2) - (2)(0)| = |-8| = 8$$</p>
+                    <p class="font-bold">Жауабы: 8.</p>
+                `
+            },
+            {
+                id: 78,
+                question: 'Параллелграммның $\\angle DCB$ бұрышын табыңыз.',
+                options: ['$45^\\circ$', '$135^\\circ$', '$90^\\circ$', '$60^\\circ$'],
+                correctAnswer: '$45^\\circ$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$\\vec{CD}=(-4,0), \\vec{CB}=(-2,2)$.</p>
+                    <p>$$\\cos(\\theta) = \\frac{(-4)(-2)+(0)(2)}{\\sqrt{16}\\sqrt{8}} = \\frac{8}{4 \\cdot 2\\sqrt{2}} = \\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2}$$</p>
+                    <p class="font-bold">Жауабы: $45^\\circ$.</p>
+                `
+            },
+            {
+                id: 79,
+                question: 'В төбесінен DC қабырғасына жүргізілген биіктіктің ұзындығын табыңыз.',
+                options: ['2', '4', '$\\sqrt{8}$', '2.5'],
+                correctAnswer: '2',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$S = |DC| \\cdot h_B$. $|DC|=4, S=8$.</p>
+                    <p>$$8 = 4 \\cdot h_B \\implies h_B = 2$$</p>
+                    <p class="font-bold">Жауабы: 2.</p>
+                `
+            },
+            {
+                id: 80,
+                question: 'Центрі $O(1;0)$ радиусы $R=2$ болатын шеңбердің теңдеуін көрсетіңіз.',
+                options: ['$(x-1)^2 + y^2 = 4$', '$(x+1)^2 + y^2 = 4$', '$x^2 + (y-1)^2 = 2$', '$(x-1)^2 + y^2 = 2$'],
+                correctAnswer: '$(x-1)^2 + y^2 = 4$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Канондық теңдеу: $(x-a)^2+(y-b)^2=R^2$.</p>
+                    <p>$$(x-1)^2 + (y-0)^2 = 2^2 \\implies (x-1)^2 + y^2 = 4$$</p>
+                    <p class="font-bold">Жауабы: $(x-1)^2 + y^2 = 4$.</p>
+                `
+            },
+            {
+                id: 81,
+                question: '$x^2+y^2-4x-2y-11=0$ теңдеуімен берілген шеңбердің центрі мен радиусын көрсетіңіз.',
+                options: ['O(2;1), R=4', 'O(-2;-1), R=16', 'O(2;1), R=16', 'O(-2;-1), R=4'],
+                correctAnswer: 'O(2;1), R=4',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$(x^2-4x+4)+(y^2-2y+1) = 11+4+1$$</p>
+                    <p>$$(x-2)^2 + (y-1)^2 = 16$$</p>
+                    <p class="font-bold">Жауабы: Центрі O(2;1), радиусы R=4.</p>
+                `
+            },
+            {
+                id: 82,
+                question: '$x^2+y^2+8x+15=0$ шеңберінің центрінің координатасын табыңыз.',
+                options: ['(-4; 0)', '(4; 0)', '(0; -4)', '(8; 0)'],
+                correctAnswer: '(-4; 0)',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$(x^2+8x+16)+y^2 = -15+16$$</p>
+                    <p>$$(x+4)^2 + y^2 = 1$$</p>
+                    <p class="font-bold">Жауабы: Центрі (-4; 0).</p>
+                `
+            },
+            {
+                id: 83,
+                question: '$x^2+y^2+4x-6y+6=0$ шеңберінің центрінің координтасын табыңыз.',
+                options: ['(-2; 3)', '(2; -3)', '(-4; 6)', '(4; -6)'],
+                correctAnswer: '(-2; 3)',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$(x^2+4x+4)+(y^2-6y+9)=-6+4+9$$</p>
+                    <p>$$(x+2)^2 + (y-3)^2 = 7$$</p>
+                    <p class="font-bold">Жауабы: Центрі (-2; 3).</p>
+                `
+            },
+            {
+                id: 84,
+                question: '$x^2+y^2-2x-4y+1=0$ шеңберінің радиусын табыңыз.',
+                options: ['2', '4', '1', '5'],
+                correctAnswer: '2',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$(x^2-2x+1)+(y^2-4y+4)=-1+1+4$$</p>
+                    <p>$$(x-1)^2 + (y-2)^2 = 4$$</p>
+                    <p>$R^2=4 \\implies R=2$</p>
+                    <p class="font-bold">Жауабы: R = 2.</p>
+                `
+            },
+            {
+                id: 85,
+                question: 'Центрі $A(3;1)$ болатын және $B(6;5)$ нүктесінен өтетін шеңбердің теңдеуін жазыңыз.',
+                options: ['$(x-3)^2 + (y-1)^2 = 25$', '$(x-3)^2 + (y-1)^2 = 5$', '$(x-6)^2 + (y-5)^2 = 25$', '$(x+3)^2 + (y+1)^2 = 25$'],
+                correctAnswer: '$(x-3)^2 + (y-1)^2 = 25$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$R^2 = (6-3)^2 + (5-1)^2 = 3^2 + 4^2 = 25$$</p>
+                    <p class="font-bold">Жауабы: $(x-3)^2 + (y-1)^2 = 25$.</p>
+                `
+            },
+            {
+                id: 86,
+                question: 'Центрі $A(-1;2)$ болатын және $B(0;5)$ нүктесінен өтетін шеңбердің теңдеуін жазыңыз.',
+                options: ['$(x+1)^2 + (y-2)^2 = 10$', '$(x-1)^2 + (y+2)^2 = 10$', '$(x+1)^2 + (y-2)^2 = \\sqrt{10}$', '$(x-0)^2 + (y-5)^2 = 10$'],
+                correctAnswer: '$(x+1)^2 + (y-2)^2 = 10$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$R^2 = (0 - (-1))^2 + (5 - 2)^2 = 1^2 + 3^2 = 10$$</p>
+                    <p class="font-bold">Жауабы: $(x+1)^2 + (y-2)^2 = 10$.</p>
+                `
+            },
+            {
+                id: 87,
+                question: 'Центрі $A(2;3)$ болатын және $B(5;12)$ нүктесінен өтетін шеңбердің теңдеуін жазыңыз.',
+                options: ['$(x-2)^2 + (y-3)^2 = 90$', '$(x-2)^2 + (y-3)^2 = 3\\sqrt{10}$', '$(x-5)^2 + (y-12)^2 = 90$', '$(x+2)^2 + (y+3)^2 = 90$'],
+                correctAnswer: '$(x-2)^2 + (y-3)^2 = 90$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$R^2 = (5-2)^2 + (12-3)^2 = 3^2 + 9^2 = 90$$</p>
+                    <p class="font-bold">Жауабы: $(x-2)^2 + (y-3)^2 = 90$.</p>
+                `
+            },
+            {
+                id: 88,
+                question: 'Диаметрінің ұштары $A(-1;6)$ $B(7;-2)$ болатын шеңбердің теңдеуін жазыңыз.',
+                options: ['$(x-3)^2 + (y-2)^2 = 32$', '$(x-4)^2 + (y-2)^2 = 8$', '$(x-3)^2 + (y-2)^2 = 80$', '$(x-3)^2 + (y-2)^2 = 16$'],
+                correctAnswer: '$(x-3)^2 + (y-2)^2 = 32$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Центр $C = ((-1+7)/2, (6-2)/2) = (3,2)$.</p>
+                    <p>$$R^2 = (3 - (-1))^2 + (2-6)^2 = 4^2 + (-4)^2 = 32$$</p>
+                    <p class="font-bold">Жауабы: $(x-3)^2 + (y-2)^2 = 32$.</p>
+                `
+            },
+            {
+                id: 89,
+                question: 'Диаметрінің ұштары $A(1;-5)$ $B(3;1)$ болатын шеңбердің теңдеуін жазыңыз.',
+                options: ['$(x-2)^2 + (y+2)^2 = 10$', '$(x-2)^2 + (y-2)^2 = 10$', '$(x+2)^2 + (y-2)^2 = 10$', '$(x-1)^2 + (y+5)^2 = 40$'],
+                correctAnswer: '$(x-2)^2 + (y+2)^2 = 10$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Центр $C = ((1+3)/2, (-5+1)/2) = (2,-2)$.</p>
+                    <p>$$R^2 = (3-2)^2 + (1 - (-2))^2 = 1^2 + 3^2 = 10$$</p>
+                    <p class="font-bold">Жауабы: $(x-2)^2 + (y+2)^2 = 10$.</p>
+                `
+            },
+            {
+                id: 90,
+                question: '$x^2+y^2=10$ шеңберіне $C(3;1)$ нүктесінде жүргізілген жанамасының теңдеуін табыңыз.',
+                options: ['$3x+y=10$', '$x-3y=0$', '$3x+y=\\sqrt{10}$', '$x+y=4$'],
+                correctAnswer: '$3x+y=10$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Жанама теңдеуі $x x_0 + y y_0 = R^2$.</p>
+                    <p>$$x(3) + y(1) = 10 \\implies 3x+y=10$$</p>
+                    <p class="font-bold">Жауабы: $3x+y=10$.</p>
+                `
+            },
+            {
+                id: 91,
+                question: '$x^2+y^2=17$ шеңберіне $C(-4;1)$ нүктесінде жүргізілген жанамасының теңдеуін табыңыз.',
+                options: ['$y = 4x + 17$', '$y = -4x - 15$', '$y = 4x + 1$', '$y = -4x + 17$'],
+                correctAnswer: '$y = 4x + 17$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$x(-4) + y(1) = 17 \\implies -4x+y=17$$</p>
+                    <p class="font-bold">Жауабы: $y = 4x + 17$.</p>
+                `
+            },
+            {
+                id: 92,
+                question: '$x^2+y^2=13$ шеңберіне $C(2;-3)$ нүктесінде жүргізілген жанамасының теңдеуін табыңыз.',
+                options: ['$2x - 3y = 13$', '$3x + 2y = 0$', '$2x - 3y = \\sqrt{13}$', '$2x+3y=-5$'],
+                correctAnswer: '$2x - 3y = 13$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$x(2) + y(-3) = 13$$</p>
+                    <p class="font-bold">Жауабы: $2x - 3y = 13$.</p>
+                `
+            },
+            {
+                id: 93,
+                question: 'К нүктесінің координаталары $x^2+y^2=2x$ теңдеуін қанағаттандырады. Егер $A(4;4)$ болса, АК-нің ең кіші мәнін жазыңыз.',
+                options: ['4', '5', '3', '$\\sqrt{26}-1$'],
+                correctAnswer: '4',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Шеңбер: $(x-1)^2+y^2=1$. Центрі C(1,0), R=1.</p>
+                    <p>A(4,4) нүктесінен центрге дейінгі қашықтық: $|AC| = \\sqrt{(4-1)^2+(4-0)^2} = \\sqrt{9+16}=5$.</p>
+                    <p>Ең кіші қашықтық: $d = |AC| - R = 5-1=4$.</p>
+                    <p class="font-bold">Жауабы: 4.</p>
+                `
+            },
+            {
+                id: 95,
+                question: '$x^2+y^2+z^2-6y-16=0$ теңдеуімен берілген сфераның центрі мен радиусын табыңыз.',
+                options: ['(0; 3; 0), R=5', '(0; -3; 0), R=5', '(0; 3; 0), R=25', '(3; 0; 0), R=5'],
+                correctAnswer: '(0; 3; 0), R=5',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$x^2+(y^2-6y+9)+z^2=16+9$$</p>
+                    <p>$$x^2+(y-3)^2+z^2=25$$</p>
+                    <p class="font-bold">Жауабы: Центрі (0; 3; 0), радиусы R=5.</p>
+                `
+            },
+            {
+                id: 96,
+                question: '$x^2+y^2+z^2-2x-2y-2=0$ теңдеуімен берілген сфераның центрі мен радиусын табыңыз.',
+                options: ['(1; 1; 0), R=2', '(1; 1; 0), R=4', '(-1; -1; 0), R=2', '(2; 2; 0), R=2'],
+                correctAnswer: '(1; 1; 0), R=2',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$(x^2-2x+1)+(y^2-2y+1)+z^2=2+1+1$$</p>
+                    <p>$$(x-1)^2+(y-1)^2+z^2=4$$</p>
+                    <p class="font-bold">Жауабы: Центрі (1; 1; 0), радиусы R=2.</p>
+                `
+            },
+            {
+                id: 97,
+                question: 'Координатаның басы арқылы өтетін және центрі (1; 2; 2) нүктесінде орналасқан сфераның теңдеуін жазыңыз.',
+                options: ['$(x-1)^2 + (y-2)^2 + (z-2)^2 = 9$', '$(x-1)^2 + (y-2)^2 + (z-2)^2 = 3$', '$x^2+y^2+z^2=9$', '$(x+1)^2 + (y+2)^2 + (z+2)^2 = 9$'],
+                correctAnswer: '$(x-1)^2 + (y-2)^2 + (z-2)^2 = 9$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Радиус - центр (1,2,2) мен (0,0,0) арақашықтығы.</p>
+                    <p>$$R^2 = (1-0)^2+(2-0)^2+(2-0)^2 = 1+4+4=9$$</p>
+                    <p class="font-bold">Жауабы: $(x-1)^2 + (y-2)^2 + (z-2)^2 = 9$.</p>
+                `
+            },
+            {
+                id: 98,
+                question: 'Центрі $C_1(-1;3;1)$ және $x^2+y^2+z^2-2x-2y=2$ сферасын жанайтын сфераның теңдеуін көрсетіңіз.',
+                options: ['$(x+1)^2+(y-3)^2+(z-1)^2 = 1$', '$(x+1)^2+(y-3)^2+(z-1)^2 = 9$', '$(x-1)^2+(y-1)^2+z^2 = 4$', '$(x+1)^2+(y-3)^2+(z-1)^2 = 3$'],
+                correctAnswer: '$(x+1)^2+(y-3)^2+(z-1)^2 = 1$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Екінші сфера: $(x-1)^2+(y-1)^2+z^2=4$. Центрі $C_2(1,1,0)$, $R_2=2$.</p>
+                    <p>Центрлер арақашықтығы: $|C_1C_2| = \\sqrt{(1-(-1))^2+(1-3)^2+(0-1)^2} = \\sqrt{4+4+1}=3$.</p>
+                    <p>Жанасатындықтан, $R_1 = |C_1C_2| - R_2 = 3-2=1$.</p>
+                    <p class="font-bold">Жауабы: $(x+1)^2+(y-3)^2+(z-1)^2 = 1$.</p>
+                `
+            },
+            {
+                id: 99,
+                question: '$x^2+y^2+(z+4)^2=25$ сферасының $xOy$ жазықтығы мен қимасының ауданын табыңыз.',
+                options: ['$9\\pi$', '$25\\pi$', '$16\\pi$', '$3\\pi$'],
+                correctAnswer: '$9\\pi$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$xOy$ жазықтығында $z=0$. Сфера теңдеуіне қоямыз:</p>
+                    <p>$$x^2+y^2+(0+4)^2=25 \\implies x^2+y^2=9$$</p>
+                    <p>Бұл радиусы $r=3$ шеңбер. Ауданы: $S=\\pi r^2 = 9\\pi$.</p>
+                    <p class="font-bold">Жауабы: $9\\pi$.</p>
+                `
+            },
+            {
+                id: 100,
+                question: '$K(-5;3;7)$ нүктесінен $x^2+y^2+z^2=16$ сферасына дейінгі қашықтықты табыңыз.',
+                options: ['$\\sqrt{83} - 4$', '$\\sqrt{83} + 4$', '$\\sqrt{83}$', '4'],
+                correctAnswer: '$\\sqrt{83} - 4$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Сфераның центрі C(0,0,0), R=4. K(-5,3,7) нүктесінен центрге дейінгі қашықтық:</p>
+                    <p>$$|KC| = \\sqrt{(-5)^2+3^2+7^2} = \\sqrt{25+9+49} = \\sqrt{83}$$</p>
+                    <p>Нүкте сфера сыртында, сондықтан қашықтық $d=|KC|-R=\\sqrt{83}-4$.</p>
+                    <p class="font-bold">Жауабы: $\\sqrt{83} - 4$.</p>
+                `
+            },
+            {
+                id: 101,
+                question: '$A(1;-2;4)$ нүктесінен $x^2+y^2+z^2-2x+4y-6z+5=0$ сферасына дейінгі арақашықтықты табыңыз.',
+                options: ['2', '1', '3', '0'],
+                correctAnswer: '2',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Сфера: $(x-1)^2+(y+2)^2+(z-3)^2=9$. Центрі C(1,-2,3), R=3.</p>
+                    <p>A(1,-2,4) нүктесінен центрге дейінгі қашықтық $|AC| = \\sqrt{(1-1)^2+(-2-(-2))^2+(4-3)^2}=1$.</p>
+                    <p>Нүкте сфера ішінде, сондықтан қашықтық $d=R-|AC|=3-1=2$.</p>
+                    <p class="font-bold">Жауабы: 2.</p>
+                `
+            },
+            {
+                id: 102,
+                question: '$A(1;0;-2)$ нүктесінен $x^2+y^2+z^2+2x-4y+4=0$ сферасына дейінгі арақашықтықты табыңыз.',
+                options: ['$2\\sqrt{3}-1$', '$2\\sqrt{3}$', '3', '$2\\sqrt{3}+1$'],
+                correctAnswer: '$2\\sqrt{3}-1$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Сфера: $(x+1)^2+(y-2)^2+z^2 = 1$. Центрі C(-1,2,0), R=1.</p>
+                    <p>A(1,0,-2) нүктесінен центрге дейінгі қашықтық $|AC| = \\sqrt{(1-(-1))^2+(0-2)^2+(-2-0)^2}=\\sqrt{4+4+4}=\\sqrt{12}=2\\sqrt{3}$.</p>
+                    <p>Нүкте сфера сыртында, қашықтық $d=|AC|-R=2\\sqrt{3}-1$.</p>
+                    <p class="font-bold">Жауабы: $2\\sqrt{3}-1$.</p>
+                `
+            },
+            {
+                id: 103,
+                question: '$xOz$ жазықтығы мен $x^2+(y-3)^2+z^2=16$ сфераның қимасының ауданын табыңыз.',
+                options: ['$7\\pi$', '$16\\pi$', '$\\sqrt{7}\\pi$', '$9\\pi$'],
+                correctAnswer: '$7\\pi$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$xOz$ жазықтығында $y=0$. Сфера теңдеуіне қоямыз:</p>
+                    <p>$$x^2+(0-3)^2+z^2=16 \\implies x^2+z^2=7$$</p>
+                    <p>Бұл радиусы $r=\\sqrt{7}$ шеңбер. Ауданы $S=\\pi r^2 = 7\\pi$.</p>
+                    <p class="font-bold">Жауабы: $7\\pi$.</p>
+                `
+            },
+            {
+                id: 104,
+                question: '$yOz$ жазықтығы мен $(x+2)^2+y^2+z^2=36$ сфераның қимасының ауданын табыңыз.',
+                options: ['$32\\pi$', '$36\\pi$', '$4\\pi$', '$2\\sqrt{2}\\pi$'],
+                correctAnswer: '$32\\pi$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$yOz$ жазықтығында $x=0$. Сфера теңдеуіне қоямыз:</p>
+                    <p>$$(0+2)^2+y^2+z^2=36 \\implies y^2+z^2=32$$</p>
+                    <p>Бұл радиусы $r=\\sqrt{32}$ шеңбер. Ауданы $S=\\pi r^2 = 32\\pi$.</p>
+                    <p class="font-bold">Жауабы: $32\\pi$.</p>
+                `
+            },
+            {
+                id: 105,
+                question: 'Берілген графикке сәйкес келетін теңсіздіктер жүйесін көрсетіңіз. <br><img src="https://lh3.googleusercontent.com/d/1yokGpfaytCkw8IelzbpdyboBdiDKQBJM" class="mx-auto mt-4" alt="График 1">',
+                options: ['$\\begin{cases} x^2+y^2 < 9 \\\\ y \\ge x \\end{cases}$', '$\\begin{cases} x^2+y^2 \\le 9 \\\\ y < x \\end{cases}$', '$\\begin{cases} x^2+y^2 \\le 9 \\\\ y > x \\end{cases}$', '$\\begin{cases} x^2+y^2 < 9 \\\\ y \\le x \\end{cases}$'],
+                correctAnswer: '$\\begin{cases} x^2+y^2 < 9 \\\\ y \\ge x \\end{cases}$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Шеңбердің центрі (0,0), R=3. Аймақ ішінде, бірақ шеңбер сызығы үзік болғандықтан, теңсіздік қатаң: $x^2+y^2 < 9$.</p>
+                    <p>Түзу $y=x$. Аймақ одан жоғары немесе оның бойында (сызығы тұтас): $y \\ge x$.</p>
+                    <p class="font-bold">Жауабы: $ \\begin{cases} x^2+y^2 < 9 \\\\ y \\ge x \\end{cases} $.</p>
+                `
+            },
+            {
+                id: 106,
+                question: 'Берілген графикке сәйкес келетін теңсіздіктер жүйесін көрсетіңіз. <br><img src="https://lh3.googleusercontent.com/d/1FZsHvxtguFojaYrXhVgkKmPs9Iy0qglV" class="mx-auto mt-4" alt="График 2">',
+                options: ['$\\begin{cases} (x+1)^2+y^2 \\le 25 \\\\ x^2+y^2 > 9 \\end{cases}$', '$\\begin{cases} (x-1)^2+y^2 \\le 25 \\\\ x^2+y^2 > 9 \\end{cases}$', '$\\begin{cases} (x+1)^2+y^2 \\ge 25 \\\\ x^2+y^2 < 9 \\end{cases}$', '$\\begin{cases} (x+1)^2+y^2 \\le 16 \\\\ x^2+y^2 > 9 \\end{cases}$'],
+                correctAnswer: '$\\begin{cases} (x+1)^2+y^2 \\le 25 \\\\ x^2+y^2 > 9 \\end{cases}$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Үлкен шеңбер: центр (-1,0), R=5. Аймақ ішінде, сызығы тұтас: $(x+1)^2+y^2 \\le 25$.</p>
+                    <p>Кіші шеңбер: центр (0,0), R=3. Аймақ сыртында, сызығы үзік: $x^2+y^2 > 9$.</p>
+                    <p class="font-bold">Жауабы: $ \\begin{cases} (x+1)^2+y^2 \\le 25 \\\\ x^2+y^2 > 9 \\end{cases} $.</p>
+                `
+            },
+            {
+                id: 107,
+                question: 'Берілген графикке сәйкес келетін теңсіздіктер жүйесін көрсетіңіз. <br><img src="https://lh3.googleusercontent.com/d/1lsoN_YEJ14_6aqblrWUjZbX8szCUwMGl" class="mx-auto mt-4" alt="График 3">',
+                options: ['$\\begin{cases} y > x \\\\ y < -x+2 \\\\ y < 4x \\end{cases}$', '$\\begin{cases} y < x \\\\ y > -x+2 \\\\ y > 4x \\end{cases}$', '$\\begin{cases} y > x \\\\ y > -x+2 \\\\ y < 4x \\end{cases}$', '$\\begin{cases} y > x \\\\ y < -x+2 \\\\ y > 4x \\end{cases}$'],
+                correctAnswer: '$\\begin{cases} y > x \\\\ y < -x+2 \\\\ y < 4x \\end{cases}$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>1. $y=x$ түзуінен жоғары: $y > x$.</p>
+                    <p>2. $y=-x+2$ түзуінен төмен: $y < -x+2$.</p>
+                    <p>3. $y=4x$ түзуінен төмен: $y < 4x$.</p>
+                    <p class="font-bold">Жауабы: $ \\begin{cases} y > x \\\\ y < -x+2 \\\\ y < 4x \\end{cases} $.</p>
+                `
+            },
+            {
+                id: 108,
+                question: 'Берілген графикке сәйкес келетін теңсіздіктер жүйесін көрсетіңіз. <br><img src="https://lh3.googleusercontent.com/d/1dNgDRPZPtYRPgXRA63JvUGFsFQmenXLG" class="mx-auto mt-4" alt="График 4">',
+                options: ['$\\begin{cases} y \\le 5^x \\\\ -2 < x < 2 \\end{cases}$', '$\\begin{cases} y \\ge 5^x \\\\ -2 < x < 2 \\end{cases}$', '$\\begin{cases} y \\le 5^x \\\\ x > -2 \\end{cases}$', '$\\begin{cases} y < 5^x \\\\ -2 \\le x \\le 2 \\end{cases}$'],
+                correctAnswer: '$\\begin{cases} y \\le 5^x \\\\ -2 < x < 2 \\end{cases}$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Аймақ $y=5^x$ экспонентасынан төмен (сызық тұтас): $y \\le 5^x$.</p>
+                    <p>Аймақ $x=-2$ және $x=2$ түзулерінің арасында (сызықтар үзік): $-2 < x < 2$.</p>
+                    <p class="font-bold">Жауабы: $ \\begin{cases} y \\le 5^x \\\\ -2 < x < 2 \\end{cases} $.</p>
+                `
+            },
+            {
+                id: 109,
+                question: 'Берілген графикке сәйкес келетін теңсіздіктер жүйесін көрсетіңіз. <br><img src="https://lh3.googleusercontent.com/d/1JpxVNMp1HOqOv8RFPBgjBuTw66qHiAk1" class="mx-auto mt-4" alt="График 5">',
+                options: ['$\\begin{cases} x > -2 \\\\ y < 2 \\\\ y > x \\end{cases}$', '$\\begin{cases} y \\ge x^2 \\\\ y \\le 4 \\end{cases}$', '$\\begin{cases} x < -2 \\\\ y > 2 \\\\ y < x \\end{cases}$', '$\\begin{cases} x > -2 \\\\ y < 2 \\\\ y < x \\end{cases}$'],
+                correctAnswer: '$\\begin{cases} x > -2 \\\\ y < 2 \\\\ y > x \\end{cases}$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Аймақ $x=-2$ вертикаль түзуінен оңға қарай орналасқан: $x > -2$.</p>
+                    <p>Аймақ $y=2$ горизонталь түзуінен төмен орналасқан: $y < 2$.</p>
+                    <p>Аймақ $y=x$ түзуінен жоғары орналасқан: $y > x$.</p>
+                    <p class="font-bold">Жауабы: $\\begin{cases} x > -2 \\\\ y < 2 \\\\ y > x \\end{cases}$</p>
+                `
+            },
+            {
+                id: 110,
+                question: 'Берілген графикке сәйкес келетін теңсіздіктер жүйесін көрсетіңіз. <br><img src="https://lh3.googleusercontent.com/d/1sf6R9ZkE1xSy1LGylleRMWiYNrQ8PCvH" class="mx-auto mt-4" alt="График 6">',
+                options: ['$\\begin{cases} x^2+y^2 \\le 16 \\\\ x^2+y^2 > 4 \\\\ y > 0.5x+1 \\end{cases}$', '$\\begin{cases} x^2+y^2 < 16 \\\\ x^2+y^2 \\ge 4 \\\\ y < 0.5x+1 \\end{cases}$', '$\\begin{cases} x^2+y^2 \\le 16 \\\\ x^2+y^2 > 4 \\\\ y < 0.5x+1 \\end{cases}$', '$\\begin{cases} x^2+y^2 \\le 4 \\\\ x^2+y^2 > 16 \\\\ y > 0.5x+1 \\end{cases}$'],
+                correctAnswer: '$\\begin{cases} x^2+y^2 \\le 16 \\\\ x^2+y^2 > 4 \\\\ y > 0.5x+1 \\end{cases}$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Үлкен шеңбер: $x^2+y^2 \\le 16$.</p>
+                    <p>Кіші шеңбер: $x^2+y^2 > 4$.</p>
+                    <p>Түзу (-2,0) және (0,1) нүктелерінен өтеді, теңдеуі $y=0.5x+1$. Аймақ одан жоғары: $y > 0.5x+1$.</p>
+                    <p class="font-bold">Жауабы: $ \\begin{cases} x^2+y^2 \\le 16 \\\\ x^2+y^2 > 4 \\\\ y > 0.5x+1 \\end{cases} $.</p>
+                `
+            },
+            {
+                id: 111,
+                question: '$P(1;-1;3)$ нүктесінен өтетін және нормаль векторы $\\vec{n}=(2, 4, -1)$ болатын жазықтықтың теңдеуін құрастырыңыз.',
+                options: ['$2x+4y-z+5=0$', '$2x+4y-z-5=0$', '$x-y+3z-12=0$', '$2x-y+4z-15=0$'],
+                correctAnswer: '$2x+4y-z+5=0$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$2(x-1) + 4(y - (-1)) - 1(z - 3) = 0$$</p>
+                    <p>$$2x - 2 + 4y + 4 - z + 3 = 0 \\implies 2x + 4y - z + 5 = 0$$</p>
+                    <p class="font-bold">Жауабы: $2x + 4y - z + 5 = 0$.</p>
+                `
+            },
+            {
+                id: 112,
+                question: '$P(-2;0;5)$ нүктесінен өтетін және нормаль векторы $\\vec{n}=(-1, 3, 2)$ болатын жазықтықтың теңдеуін құрастырыңыз.',
+                options: ['$-x+3y+2z-12=0$', '$x-3y-2z+12=0$', '$-x+3y+2z=0$', '$x+3y-2z-12=0$'],
+                correctAnswer: '$-x+3y+2z-12=0$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$-1(x-(-2)) + 3(y-0) + 2(z-5) = 0$$</p>
+                    <p>$$-x - 2 + 3y + 2z - 10 = 0 \\implies -x + 3y + 2z - 12 = 0$$</p>
+                    <p class="font-bold">Жауабы: $-x + 3y + 2z - 12 = 0$.</p>
+                `
+            },
+            {
+                id: 113,
+                question: '$P(4;1;-2)$ нүктесінен өтетін және нормаль векторы $\\vec{n}=(-1, -1, 5)$ болатын жазықтықтың теңдеуін құрастырыңыз.',
+                options: ['$-x-y+5z+15=0$', '$x+y-5z-15=0$', '$4x+y-2z-21=0$', '$-x-y+5z-15=0$'],
+                correctAnswer: '$-x-y+5z+15=0$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$-1(x-4) - 1(y-1) + 5(z-(-2)) = 0$$</p>
+                    <p>$$-x+4 - y+1 + 5z+10 = 0 \\implies -x - y + 5z + 15 = 0$$</p>
+                    <p class="font-bold">Жауабы: $-x - y + 5z + 15 = 0$.</p>
+                `
+            },
+            {
+                id: 114,
+                question: '$N(2;-1;4)$ нүктесінен өтетін және $2x-y+3z=5$ жазықтығына параллель жазықтықтың теңдеуін жазыңыз.',
+                options: ['$2x-y+3z-17=0$', '$2x-y+3z=5$', '$2x-y+3z+17=0$', '$x+2y+z-4=0$'],
+                correctAnswer: '$2x-y+3z-17=0$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Параллель жазықтықтардың нормаль векторлары бірдей: $\\vec{n}=(2, -1, 3)$.</p>
+                    <p>$$2(x-2) - 1(y-(-1)) + 3(z-4) = 0$$</p>
+                    <p>$$2x-4-y-1+3z-12=0 \\implies 2x-y+3z-17=0$$</p>
+                    <p class="font-bold">Жауабы: $2x - y + 3z - 17 = 0$.</p>
+                `
+            },
+            {
+                id: 115,
+                question: '$N(0;3;-2)$ нүктесінен өтетін және $x+2y-z=4$ жазықтығына параллель жазықтықтың теңдеуін жазыңыз.',
+                options: ['$x+2y-z-8=0$', '$x+2y-z=4$', '$x+2y-z+8=0$', '$y+2z+1=0$'],
+                correctAnswer: '$x+2y-z-8=0$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Нормаль вектор $\\vec{n}=(1,2,-1)$.</p>
+                    <p>$$1(x-0) + 2(y-3) - 1(z-(-2)) = 0$$</p>
+                    <p>$$x + 2y - 6 - z - 2 = 0 \\implies x+2y-z-8=0$$</p>
+                    <p class="font-bold">Жауабы: $x+2y-z-8=0$.</p>
+                `
+            },
+            {
+                id: 116,
+                question: '$N(-1;5;1)$ нүктесінен өтетін және $4x-3y+2z=6$ жазықтығына параллель жазықтықтың теңдеуін жазыңыз.',
+                options: ['$4x-3y+2z+17=0$', '$4x-3y+2z-17=0$', '$4x-3y+2z=6$', '$x-5y-z+31=0$'],
+                correctAnswer: '$4x-3y+2z+17=0$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Нормаль вектор $\\vec{n}=(4,-3,2)$.</p>
+                    <p>$$4(x+1) - 3(y-5) + 2(z-1) = 0$$</p>
+                    <p>$$4x+4 - 3y+15 + 2z-2 = 0 \\implies 4x-3y+2z+17=0$$</p>
+                    <p class="font-bold">Жауабы: $4x-3y+2z+17=0$.</p>
+                `
+            },
+            {
+                id: 117,
+                question: '$N(1;-2;4)$ нүктесінен өтетін және $2x-y+3z=5$ жазықтығына перпендикуляр жазықтықтың теңдеуін көрсетіңіз.',
+                options: ['$x+5y+z+5=0$', '$2x-y+3z-16=0$', '$3x+y-z+3=0$', '$x-y+z-7=0$'],
+                correctAnswer: '$x+5y+z+5=0$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Жауап нұсқаларының нормаль векторларын тексереміз. $\\vec{n_1}=(2, -1, 3)$.</p>
+                    <p>$x+5y+z+5=0$ үшін $\\vec{n_2}=(1, 5, 1)$.</p>
+                    <p>$$\\vec{n_1} \\cdot \\vec{n_2} = 2(1)+(-1)(5)+3(1) = 2-5+3=0$$</p>
+                    <p>Скаляр көбейтінді 0, демек жазықтықтар перпендикуляр. N(1,-2,4) нүктесін тексереміз:</p>
+                    <p>$$1+5(-2)+4 = 1-10+4 = -5$$. Теңдеу орындалады.</p>
+                    <p class="font-bold">Жауабы: $x+5y+z+5=0$.</p>
+                `
+            },
+            {
+                id: 118,
+                question: '$N(0;1;-1)$ нүктесінен өтетін және $x+2y-z=3$ жазықтығына перпендикуляр жазықтықтың теңдеуін жазыңыз.',
+                options: ['$2x-y+1=0$', '$x+2y-z-3=0$', '$x+y+z=0$', '$3x-y+z+2=0$'],
+                correctAnswer: '$2x-y+1=0$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Берілген нормаль $\\vec{n_1}=(1,2,-1)$. $2x-y+1=0$ үшін нормаль $\\vec{n_2}=(2,-1,0)$.</p>
+                    <p>$$\\vec{n_1} \\cdot \\vec{n_2} = 1(2)+2(-1)+(-1)(0) = 2-2=0$$</p>
+                    <p>N(0,1,-1) нүктесін тексереміз: $2(0)-1+1=0$. Теңдік орындалады.</p>
+                    <p class="font-bold">Жауабы: $2x-y+1=0$.</p>
+                `
+            },
+            {
+                id: 119,
+                question: '$A(2;0;0)$, $B(0;3;0)$, $C(0;0;4)$ нүктелерін өтетін жазықтықтың теңдеуін көрсетіңіз.',
+                options: ['$6x+4y+3z=12$', '$2x+3y+4z=1$', '$x/2+y/3+z/4=0$', '$6x+4y+3z=1$'],
+                correctAnswer: '$6x+4y+3z=12$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Жазықтықтың "кесінділердегі" теңдеуі: $$\\frac{x}{a} + \\frac{y}{b} + \\frac{z}{c} = 1$$</p>
+                    <p>$$\\frac{x}{2} + \\frac{y}{3} + \\frac{z}{4} = 1$$</p>
+                    <p>Ортақ бөлімге келтіреміз (12): $6x+4y+3z=12$.</p>
+                    <p class="font-bold">Жауабы: $6x+4y+3z=12$.</p>
+                `
+            },
+            {
+                id: 120,
+                question: '$A(3;0;0)$, $B(0;-1;0)$, $C(0;0;5)$ нүктелерінен өтетін жазықтықтың теңдеуін көрсетіңіз.',
+                options: ['$5x-15y+3z=15$', '$x/3+y/-1+z/5=0$', '$5x-15y+3z=1$', '$3x-y+5z=1$'],
+                correctAnswer: '$5x-15y+3z=15$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$\\frac{x}{3} + \\frac{y}{-1} + \\frac{z}{5} = 1$$</p>
+                    <p>Ортақ бөлімге келтіреміз (15): $5x-15y+3z=15$.</p>
+                    <p class="font-bold">Жауабы: $5x-15y+3z=15$.</p>
+                `
+            },
+            {
+                id: 121,
+                question: '$A(2;1;0)$, $B(1;0;3)$, $C(-1;2;1)$ нүктелерінен өтетін жазықтықтың теңдеуін көрсетіңіз.',
+                options: ['$x+2y+z=4$', '$x+y+z=3$', '$2x+y=5$', '$x+2y+z=0$'],
+                correctAnswer: '$x+2y+z=4$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$\\vec{AB}=(-1,-1,3), \\vec{AC}=(-3,1,1)$.</p>
+                    <p>Нормаль вектор $\\vec{n}=\\vec{AB}\\times\\vec{AC}=(-4,-8,-4)$, оған коллинеар $(1,2,1)$.</p>
+                    <p>Теңдеу A(2,1,0) арқылы: $1(x-2)+2(y-1)+1(z-0)=0 \\implies x+2y+z=4$.</p>
+                    <p class="font-bold">Жауабы: $x+2y+z=4$.</p>
+                `
+            },
+            {
+                id: 122,
+                question: '$A(0;1;2)$, $B(1;-1;0)$, $C(2;0;1)$ нүктелерінен өтетін жазықтықтың теңдеуін көрсетіңіз.',
+                options: ['$z-y-1=0$', '$y-z+1=0$', '$x+y+z=3$', '$y+z=3$'],
+                correctAnswer: '$z-y-1=0$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$\\vec{AB}=(1,-2,-2), \\vec{AC}=(2,-1,-1)$.</p>
+                    <p>Нормаль вектор $\\vec{n}=\\vec{AB}\\times\\vec{AC}=(0,-3,3)$, оған коллинеар $(0,-1,1)$.</p>
+                    <p>Теңдеу A(0,1,2) арқылы: $0(x-0)-1(y-1)+1(z-2)=0 \\implies -y+1+z-2=0 \\implies z-y-1=0$.</p>
+                    <p class="font-bold">Жауабы: $z-y-1=0$.</p>
+                `
+            },
+            {
+                id: 123,
+                question: '$A(2;-1;3)$ және $B(0;1;-1)$ нүктелерінен өтетін кеңістіктегі түзудің теңдеуін көрсетіңіз.',
+                options: ['$\\frac{x-2}{-2} = \\frac{y+1}{2} = \\frac{z-3}{-4}$', '$\\frac{x-2}{2} = \\frac{y+1}{-2} = \\frac{z-3}{4}$', '$\\frac{x+2}{2} = \\frac{y-1}{-2} = \\frac{z+3}{4}$', '$\\frac{x}{-2} = \\frac{y}{2} = \\frac{z}{-4}$'],
+                correctAnswer: '$\\frac{x-2}{-2} = \\frac{y+1}{2} = \\frac{z-3}{-4}$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Канондық теңдеу: $$\\frac{x-x_1}{x_2-x_1} = \\frac{y-y_1}{y_2-y_1} = \\frac{z-z_1}{z_2-z_1}$$</p>
+                    <p>$$\\frac{x-2}{0-2} = \\frac{y-(-1)}{1-(-1)} = \\frac{z-3}{-1-3} \\implies \\frac{x-2}{-2} = \\frac{y+1}{2} = \\frac{z-3}{-4}$$</p>
+                    <p class="font-bold">Жауабы: $\\frac{x-2}{-2} = \\frac{y+1}{2} = \\frac{z-3}{-4}$.</p>
+                `
+            },
+            {
+                id: 124,
+                question: '$A(1;0;-2)$ және $B(3;2;0)$ нүктелерінен өтетін кеңістіктегі түзудің параметрлік теңдеуін көрсетіңіз.',
+                options: ['$x=1+2t; y=2t; z=-2+2t$', '$x=1+2t; y=2t; z=2+2t$', '$x=3+2t; y=2+2t; z=2t$', '$x=2t; y=2t; z=2t$'],
+                correctAnswer: '$x=1+2t; y=2t; z=-2+2t$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Бағыттаушы вектор $\\vec{s}=(3-1, 2-0, 0-(-2))=(2,2,2)$.</p>
+                    <p>A(1,0,-2) нүктесін қолданып: $x=1+2t, y=0+2t, z=-2+2t$.</p>
+                    <p class="font-bold">Жауабы: $x=1+2t; y=2t; z=-2+2t$.</p>
+                `
+            },
+            {
+                id: 125,
+                question: '$A(0;1;1)$ , $B(2;-1;0)$ нүктелерінен өтетін кеңістіктегі түзудің теңдеуін көрсетіңіз.',
+                options: ['$x=2t, y=1-2t, z=1-t$', '$x=2t, y=-1-2t, z=-t$', '$x=2, y=-2, z=-1$', '$\\frac{x}{2}=\\frac{y-1}{-2}=\\frac{z-1}{-1}$'],
+                correctAnswer: '$x=2t, y=1-2t, z=1-t$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Бағыттаушы вектор $\\vec{s}=(2-0,-1-1,0-1)=(2,-2,-1)$.</p>
+                    <p>A(0,1,1) нүктесін қолданып: $x=0+2t, y=1-2t, z=1-t$.</p>
+                    <p class="font-bold">Жауабы: $x=2t, y=1-2t, z=1-t$.</p>
+                `
+            },
+            {
+                id: 126,
+                question: '$A(0;1;-2)$ нүктесінен өтетін және $L_1:\\begin{cases}x=2-t\\\\ y=3+2t\\\\ z=-4t\\end{cases}$ түзуіне параллель түзудің теңдеуін көрсетіңіз.',
+                options: ['$x=-t, y=1+2t, z=-2-4t$', '$x=2-t, y=1+2t, z=-2-4t$', '$x=t, y=1-2t, z=-2+4t$', '$\\frac{x}{-1}=\\frac{y-1}{2}=\\frac{z+2}{-4}$'],
+                correctAnswer: '$x=-t, y=1+2t, z=-2-4t$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Бағыттаушы вектор $\\vec{s}=(-1,2,-4)$.</p>
+                    <p>A(0,1,-2) нүктесі арқылы: $x=0-t, y=1+2t, z=-2-4t$.</p>
+                    <p class="font-bold">Жауабы: $x=-t, y=1+2t, z=-2-4t$.</p>
+                `
+            },
+            {
+                id: 127,
+                question: '$A(4;-1;0)$ нүктесінен өтетін және $L_1:\\begin{cases}x=t\\\\y=1-3t\\\\ z=2+t\\end{cases}$ түзуіне параллель түзудің теңдеуін көрсетіңіз.',
+                options: ['$x=t+4, y=-3t-1, z=t$', '$x=4-t, y=-1+3t, z=-t$', '$x=t, y=-3t, z=t$', '$\\frac{x-4}{1}=\\frac{y+1}{-3}=\\frac{z}{1}$'],
+                correctAnswer: '$x=t+4, y=-3t-1, z=t$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Бағыттаушы вектор $\\vec{s}=(1,-3,1)$.</p>
+                    <p>A(4,-1,0) нүктесі арқылы: $x=4+t, y=-1-3t, z=0+t$.</p>
+                    <p class="font-bold">Жауабы: $x=t+4, y=-3t-1, z=t$.</p>
+                `
+            },
+            {
+                id: 128,
+                question: '$A(1;-2;3)$ нүктесінен өтетін және $2x-4y+z=0$ жазықтығына перпендикуляр түзудің теңдеуін көрсетіңіз.',
+                options: ['$\\frac{x-1}{2} = \\frac{y+2}{-4} = \\frac{z-3}{1}$', '$\\frac{x-2}{1} = \\frac{y+4}{-2} = \\frac{z-1}{3}$', '$2x-4y+z-13=0$', '$x+2y+10z-27=0$'],
+                correctAnswer: '$\\frac{x-1}{2} = \\frac{y+2}{-4} = \\frac{z-3}{1}$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Түзудің бағыттаушы векторы жазықтықтың нормаль векторына тең: $\\vec{s}=(2,-4,1)$.</p>
+                    <p>A(1,-2,3) нүктесі арқылы: $$\\frac{x-1}{2} = \\frac{y-(-2)}{-4} = \\frac{z-3}{1}$$</p>
+                    <p class="font-bold">Жауабы: $\\frac{x-1}{2} = \\frac{y+2}{-4} = \\frac{z-3}{1}$.</p>
+                `
+            },
+            {
+                id: 129,
+                question: '$A(1;-2;3)$ нүктесінен өтетін және $\\frac{x+1}{1}=\\frac{y-3}{2}=\\frac{z-1}{-2}$ түзуіне перпендикуляр жазықтықтың теңдеуін көрсетіңіз.',
+                options: ['$x+2y-2z+9=0$', '$x+2y-2z-9=0$', '$x+2y-2z=0$', '$x+3y+z+2=0$'],
+                correctAnswer: '$x+2y-2z+9=0$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Жазықтықтың нормаль векторы түзудің бағыттаушы векторына тең: $\\vec{n}=(1,2,-2)$.</p>
+                    <p>A(1,-2,3) нүктесі арқылы: $$1(x-1)+2(y+2)-2(z-3)=0 \\implies x-1+2y+4-2z+6=0 \\implies x+2y-2z+9=0$$</p>
+                    <p class="font-bold">Жауабы: $x+2y-2z+9=0$.</p>
+                `
+            },
+            {
+                id: 130,
+                question: '$7x+5y-z=7$ жазықтығы мен $\\frac{x-2}{2}=\\frac{y+1}{-1}=\\frac{z}{3}$ түзуінің қиылысу нүктесін табыңыз.',
+                options: ['$(\\frac{4}{3}, -\\frac{2}{3}, -1)$', '$(0,0,0)$', '$(2,-1,0)$', '$(4/3, 2/3, 1)$'],
+                correctAnswer: '$(\\frac{4}{3}, -\\frac{2}{3}, -1)$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Түзудің параметрлік теңдеуі: $x=2+2t, y=-1-t, z=3t$.</p>
+                    <p>Жазықтыққа қоямыз: $7(2+2t)+5(-1-t)-3t=7 \\implies 14+14t-5-5t-3t=7 \\implies 9+6t=7 \\implies t=-1/3$.</p>
+                    <p>Нүкте: $x=4/3, y=-2/3, z=-1$.</p>
+                    <p class="font-bold">Жауабы: $(\\frac{4}{3}, -\\frac{2}{3}, -1)$.</p>
+                `
+            },
+            {
+                id: 131,
+                question: '$2x-y+3z=4$ жазықтығы мен $L_1: x=1+t, y=2-t, z=-1+2t$ түзуінің қиылысу нүктесін табыңыз.',
+                options: ['$(\\frac{16}{9}; \\frac{11}{9}; \\frac{5}{9})$', '$(1,2,-1)$', '$(2,1,0)$', 'қиылыспайды'],
+                correctAnswer: '$(\\frac{16}{9}; \\frac{11}{9}; \\frac{5}{9})$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$2(1+t)-(2-t)+3(-1+2t)=4 \\implies 2+2t-2+t-3+6t=4 \\implies 9t-3=4 \\implies t=7/9$$</p>
+                    <p>$$x=1+7/9=16/9, y=2-7/9=11/9, z=-1+14/9=5/9$$</p>
+                    <p class="font-bold">Жауабы: $(\\frac{16}{9}; \\frac{11}{9}; \\frac{5}{9})$.</p>
+                `
+            },
+            {
+                id: 132,
+                question: '$4x-y+5z=12$ және $3x+2y-z=7$ жазықтықтарының арасындағы бұрышты табыңыз.',
+                options: ['$\\arccos(\\frac{5}{\\sqrt{588}})$', '$90^\\circ$', '$0^\\circ$', '$\\arccos(\\frac{5}{42})$'],
+                correctAnswer: '$\\arccos(\\frac{5}{\\sqrt{588}})$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$\\vec{n_1}=(4,-1,5), \\vec{n_2}=(3,2,-1)$.</p>
+                    <p>$$\\cos\\theta = \\frac{4(3)+(-1)(2)+5(-1)}{\\sqrt{16+1+25}\\sqrt{9+4+1}} = \\frac{5}{\\sqrt{42}\\sqrt{14}} = \\frac{5}{\\sqrt{588}}$$</p>
+                    <p class="font-bold">Жауабы: $\\arccos(\\frac{5}{\\sqrt{588}})$.</p>
+                `
+            },
+            {
+                id: 133,
+                question: '$\\frac{x+1}{3}=\\frac{y-2}{-1}=\\frac{z}{2}$ және $\\begin{cases}x=4+t\\\\ y=1-2t\\\\ z=3+3t\\end{cases}$ түзулерінің арасындағы бұрышты табыңыз.',
+                options: ['$\\arccos(\\frac{11}{14})$', '$90^\\circ$', '$0^\\circ$', '$\\arccos(\\frac{11}{\\sqrt{14}})$'],
+                correctAnswer: '$\\arccos(\\frac{11}{14})$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$\\vec{s_1}=(3,-1,2), \\vec{s_2}=(1,-2,3)$.</p>
+                    <p>$$\\cos\\theta = \\frac{|3(1)+(-1)(-2)+2(3)|}{\\sqrt{9+1+4}\\sqrt{1+4+9}} = \\frac{11}{\\sqrt{14}\\sqrt{14}} = \\frac{11}{14}$$</p>
+                    <p class="font-bold">Жауабы: $\\arccos(\\frac{11}{14})$.</p>
+                `
+            },
+            {
+                id: 134,
+                question: '$\\frac{x-3}{2}=\\frac{y+1}{-3}=\\frac{z-2}{4}$ түзуі мен $5x+6y-2z=15$ жазықтығының арасындағы бұрышты табыңыз.',
+                options: ['$\\arcsin(\\frac{16}{\\sqrt{1885}})$', '$90^\\circ$', '$0^\\circ$', '$\\arcsin(\\frac{16}{29})$'],
+                correctAnswer: '$\\arcsin(\\frac{16}{\\sqrt{1885}})$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$\\sin(\\alpha) = \\frac{|\\vec{s} \\cdot \\vec{n}|}{|\\vec{s}| \\cdot |\\vec{n}|}$$</p>
+                    <p>$\\vec{s}=(2,-3,4), \\vec{n}=(5,6,-2)$.</p>
+                    <p>$$|\\vec{s} \\cdot \\vec{n}| = |10-18-8|=16$$</p>
+                    <p>$$|\\vec{s}| = \\sqrt{29}, |\\vec{n}|=\\sqrt{65}$$</p>
+                    <p>$$\\sin(\\alpha) = \\frac{16}{\\sqrt{29}\\sqrt{65}} = \\frac{16}{\\sqrt{1885}}$$</p>
+                    <p class="font-bold">Жауабы: $\\alpha = \\arcsin(\\frac{16}{\\sqrt{1885}})$.</p>
+                `
+            },
+            {
+                id: 135,
+                question: '$S(2;-1;4)$ нүктесінен $4x-3y+12z+5=0$ жазықтығына дейінгі арақашықтықты табыңыз.',
+                options: ['$\\frac{64}{13}$', '5', '13', '64'],
+                correctAnswer: '$\\frac{64}{13}$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$d = \\frac{|4(2)-3(-1)+12(4)+5|}{\\sqrt{4^2+(-3)^2+12^2}} = \\frac{|8+3+48+5|}{\\sqrt{16+9+144}} = \\frac{64}{13}$$</p>
+                    <p class="font-bold">Жауабы: $\\frac{64}{13}$.</p>
+                `
+            },
+            {
+                id: 136,
+                question: '$S(3;-2;5)$ нүктесінен $2x-y+3z-7=0$ жазықтығына дейінгі арақашықтықты табыңыз.',
+                options: ['$\\frac{8\\sqrt{14}}{7}$', '$\\frac{16}{\\sqrt{14}}$', '16', '14'],
+                correctAnswer: '$\\frac{8\\sqrt{14}}{7}$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$d = \\frac{|2(3)-(-2)+3(5)-7|}{\\sqrt{2^2+(-1)^2+3^2}} = \\frac{|6+2+15-7|}{\\sqrt{14}} = \\frac{16}{\\sqrt{14}} = \\frac{8\\sqrt{14}}{7}$$</p>
+                    <p class="font-bold">Жауабы: $\\frac{8\\sqrt{14}}{7}$.</p>
+                `
+            },
+            {
+                id: 137,
+                question: '$S(-1;4;0)$ нүктесінен $x+2y-2z+10=0$ жазықтығына дейінгі арақашықтықты табыңыз.',
+                options: ['$\\frac{17}{3}$', '17', '3', '$\\frac{17}{\\sqrt{9}}$'],
+                correctAnswer: '$\\frac{17}{3}$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$$d = \\frac{|1(-1)+2(4)-2(0)+10|}{\\sqrt{1^2+2^2+(-2)^2}} = \\frac{|-1+8+10|}{\\sqrt{9}} = \\frac{17}{3}$$</p>
+                    <p class="font-bold">Жауабы: $\\frac{17}{3}$.</p>
+                `
+            },
+            {
+                id: 138,
+                question: '$A(2;-1;4)$ нүктесінен $\\frac{x+1}{3}=\\frac{y-2}{-2}=\\frac{z}{1}$ түзуіне дейінгі арақашықтықты табыңыз.',
+                options: ['$\\sqrt{\\frac{115}{14}}$', '$\\frac{115}{14}$', '$\\sqrt{115}$', '$\\sqrt{14}$'],
+                correctAnswer: '$\\sqrt{\\frac{115}{14}}$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$d = \\frac{|\\vec{P_0A} \\times \\vec{s}|}{|\\vec{s}|}$. $P_0(-1,2,0), \\vec{s}=(3,-2,1)$.</p>
+                    <p>$\\vec{P_0A}=(3,-3,4)$.</p>
+                    <p>$\\vec{P_0A} \\times \\vec{s} = (5,9,3)$.</p>
+                    <p>$$d = \\frac{\\sqrt{25+81+9}}{\\sqrt{9+4+1}} = \\frac{\\sqrt{115}}{\\sqrt{14}}$$</p>
+                    <p class="font-bold">Жауабы: $\\sqrt{\\frac{115}{14}}$.</p>
+                `
+            },
+            {
+                id: 139,
+                question: '$3x-y+2z-5=0$ және $6x-2y+4z+7=0$ жазықтықтарының арақашықтығын табыңыз.',
+                options: ['$\\frac{17\\sqrt{14}}{28}$', '12', '0', '17/2'],
+                correctAnswer: '$\\frac{17\\sqrt{14}}{28}$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Жазықтықтар параллель. Екінші теңдеуді 2-ге бөлеміз: $3x-y+2z+3.5=0$.</p>
+                    <p>$$ d = \\frac{|D_1 - D_2|}{\\sqrt{A^2+B^2+C^2}} = \\frac{|-5 - 3.5|}{\\sqrt{3^2+(-1)^2+2^2}} = \\frac{8.5}{\\sqrt{14}} = \\frac{17}{2\\sqrt{14}} = \\frac{17\\sqrt{14}}{28}$$</p>
+                    <p class="font-bold">Жауабы: $\\frac{17\\sqrt{14}}{28}$.</p>
+                `
+            },
+            {
+                id: 140,
+                question: '$\\frac{x-2}{3}=\\frac{y+1}{-2}=\\frac{z}{1}$ және $\\frac{x}{2}=\\frac{y-3}{1}=\\frac{z+2}{-3}$ айқас түзулерінің арақашықтығын табыңыз.',
+                options: ['$\\frac{4\\sqrt{195}}{39}$', '$\\frac{20}{\\sqrt{195}}$', '20', '0'],
+                correctAnswer: '$\\frac{4\\sqrt{195}}{39}$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$M_1(2,-1,0), \\vec{s_1}=(3,-2,1)$. $M_2(0,3,-2), \\vec{s_2}=(2,1,-3)$.</p>
+                    <p>$\\vec{M_1M_2}=(-2,4,-2)$. $\\vec{s_1}\\times\\vec{s_2}=(5,11,7)$.</p>
+                    <p>Аралас көбейтінді: $|(-2)(5)+(4)(11)+(-2)(7)| = |-10+44-14| = 20$.</p>
+                    <p>$$d = \\frac{20}{|\\vec{s_1}\\times\\vec{s_2}|} = \\frac{20}{\\sqrt{25+121+49}} = \\frac{20}{\\sqrt{195}} = \\frac{4\\sqrt{195}}{39}$$</p>
+                    <p class="font-bold">Жауабы: $\\frac{4\\sqrt{195}}{39}$.</p>
+                `
+            }
+        ];
+
+        // Utility function to shuffle an array
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const testForm = document.getElementById('test-form');
+            const checkBtn = document.getElementById('check-btn');
+            const retryBtn = document.getElementById('retry-btn');
+            const resultsContainer = document.getElementById('results-container');
+
+            function renderTest() {
+                let formHTML = '';
+                // Since this file is for problems 61-140, we filter them.
+                const problemsToRender = problems.filter(p => p.id >= 61 && p.id <= 140);
+                
+                problemsToRender.forEach(problem => {
+                    const shuffledOptions = shuffleArray([...problem.options]);
+                    
+                    let optionsHTML = '';
+                    shuffledOptions.forEach(option => {
+                        const optionId = `opt-${problem.id}-${Math.random().toString(36).substr(2, 9)}`;
+                        optionsHTML += `
+                            <label for="${optionId}" class="block p-3 border rounded-lg mt-2 cursor-pointer hover:bg-gray-50">
+                                <input type="radio" id="${optionId}" name="problem-${problem.id}" value="${option}" class="mr-3">
+                                <span>${option}</span>
+                            </label>
+                        `;
+                    });
+
+                    formHTML += `
+                        <div class="problem-card bg-white p-6 rounded-lg shadow-sm" id="problem-card-${problem.id}">
+                            <h2 class="text-xl font-semibold mb-4">№${problem.id}</h2>
+                            <p class="text-gray-700 leading-relaxed">${problem.question}</p>
+                            <div class="options-container mt-4" id="options-${problem.id}">
+                                ${optionsHTML}
+                            </div>
+                            <div class="solution mt-6 border-t pt-4 text-gray-600 leading-relaxed">
+                                ${problem.solution}
+                            </div>
+                        </div>
+                    `;
+                });
+                testForm.innerHTML = formHTML;
+
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false}
+                    ]
+                });
+            }
+
+            checkBtn.addEventListener('click', function() {
+                let score = 0;
+                const problemsToCheck = problems.filter(p => p.id >= 61 && p.id <= 140);
+                const total = problemsToCheck.length;
+
+                problemsToCheck.forEach(problem => {
+                    const card = document.getElementById(`problem-card-${problem.id}`);
+                    const solutionDiv = card.querySelector('.solution');
+                    const optionsContainer = document.getElementById(`options-${problem.id}`);
+                    const selectedInput = document.querySelector(`input[name="problem-${problem.id}"]:checked`);
+                    
+                    card.classList.remove('correct', 'incorrect');
+                    optionsContainer.querySelectorAll('label').forEach(label => {
+                        label.classList.remove('correct-answer-label', 'incorrect-answer-label');
+                    });
+
+                    const correctAnswerValue = problem.correctAnswer.replace(/\\/g, '\\\\');
+
+                    if (selectedInput) {
+                        const selectedLabel = selectedInput.closest('label');
+                        if (selectedInput.value === problem.correctAnswer) {
+                            score++;
+                            card.classList.add('correct');
+                            selectedLabel.classList.add('correct-answer-label');
+                        } else {
+                            card.classList.add('incorrect');
+                            selectedLabel.classList.add('incorrect-answer-label');
+                            const correctInput = optionsContainer.querySelector(`input[value="${CSS.escape(correctAnswerValue)}"]`);
+                            if (correctInput) {
+                                correctInput.closest('label').classList.add('correct-answer-label');
+                            }
+                        }
+                    } else {
+                        card.classList.add('incorrect');
+                        const correctInput = optionsContainer.querySelector(`input[value="${CSS.escape(correctAnswerValue)}"]`);
+                        if (correctInput) {
+                            correctInput.closest('label').classList.add('correct-answer-label');
+                        }
+                    }
+                    
+                    optionsContainer.querySelectorAll('input').forEach(input => {
+                        input.disabled = true;
+                    });
+
+                    solutionDiv.style.display = 'block';
+                });
+
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false}
+                    ]
+                });
+
+                const percentage = total > 0 ? ((score / total) * 100).toFixed(1) : 0;
+                resultsContainer.innerHTML = `
+                    <p class="font-bold text-3xl mb-2">Нәтиже: ${score} / ${total}</p>
+                    <p class="text-indigo-600">${percentage}%</p>
+                `;
+                resultsContainer.style.display = 'block';
+                retryBtn.style.display = 'inline-block';
+                checkBtn.style.display = 'none';
+                
+                resultsContainer.scrollIntoView({ behavior: 'smooth' });
+            });
+
+            retryBtn.addEventListener('click', function() {
+                testForm.reset();
+                resultsContainer.style.display = 'none';
+                retryBtn.style.display = 'none';
+                checkBtn.style.display = 'block';
+
+                const problemsToReset = problems.filter(p => p.id >= 61 && p.id <= 140);
+                problemsToReset.forEach(problem => {
+                    const card = document.getElementById(`problem-card-${problem.id}`);
+                    card.classList.remove('correct', 'incorrect');
+                    card.querySelector('.solution').style.display = 'none';
+                    
+                    const optionsContainer = document.getElementById(`options-${problem.id}`);
+                    optionsContainer.querySelectorAll('label').forEach(label => {
+                        label.classList.remove('correct-answer-label', 'incorrect-answer-label');
+                        label.querySelector('input').disabled = false;
+                    });
+                });
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Initial render
+            renderTest();
+        });
+    </script>
+</body>
+</html>
+
+
